@@ -1,0 +1,112 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #033F87;
+    padding: 20px;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+}
+
+h3 {
+    color: #fff;
+}
+
+#puc {
+    display: block;
+    margin: 0 auto 20px auto;
+}
+
+input, select, textarea, button {
+    display: block;
+    margin: 8px auto;
+}
+
+input {
+    width: 99%;
+    padding: 10px;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+textarea {
+    width: 99%;
+    padding: 10px;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    background: #0b57c2;
+    color: white;
+    border-radius: 6px;
+}
+
+.menu-fixo{
+    position:fixed;
+    top:0;
+    left:0;
+    width: 100%;
+    background-color: #051970b4;
+    padding: 10px 0;
+    z-index: 1000;
+}
+
+.menu-fixo ul{
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-fixo li{
+    margin: 0 15px;
+}
+
+.menu-fixo a{
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+label{
+    color: white;
+    display: block;
+    text-align: left;
+    margin-left: calc(50% - 350px);
+    max-width: 700px;
+}
+
+.form-row {
+    max-width: 700px;
+    margin: 0 auto 10px;
+    text-align: left;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+    color: #fff;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.filme-card, .sala-card, .sessao-card, .ingresso-card {
+    background: rgba(255,255,255,0.04);
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    color: #fff;
+    text-align: left;
+}
+.small { font-size: 13px; color: #ddd; }

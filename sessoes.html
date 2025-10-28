@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Sessões</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <img src="1212.jpg" id="puc" width="300">
+    <nav class="menu-fixo">
+        <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="filmes.html">Cadastro de filmes</a></li>
+        <li><a href="salas.html">Cadastro de salas</a></li>
+        <li><a href="sessoes.html">Cadastro de sessões</a></li>
+        <li><a href="ingressos.html">Venda de ingressos</a></li>
+        <li><a href="disponivel.html">Sessões disponíveis</a></li>
+        </ul>
+    </nav>
+  <h2>Cadastro de Sessões</h2>
+
+  <label>Selecione o filme:</label><br>
+  <select id="filmeSelect"></select><br>
+
+  <label>Selecione a sala:</label><br>
+  <select id="salaSelect"></select><br>
+
+  <label>Data e hora da sessão:</label><br>
+  <input type="datetime-local" id="dataHora"><br><br>
+
+  <label>Preço da sessão (R$):</label><br>
+  <input type="number" id="preco" min="0" step="0.01"><br><br>
+
+  <button id="salvarSessao">Salvar Sessão</button>
+
+  <h3>Sessões Cadastradas</h3>
+  <div id="lista-sessoes"></div>
+
+  <script src="js/script.js"></script>
+  <script src="js/sessoes.js"></script>
+</body>
+</html>

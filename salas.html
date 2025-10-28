@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Salas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <img src="1212.jpg" id="puc" width="300">
+
+  <nav class="menu-fixo">
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="filmes.html">Cadastro de filmes</a></li>
+      <li><a href="salas.html">Cadastro de salas</a></li>
+      <li><a href="sessoes.html">Cadastro de sessões</a></li>
+      <li><a href="ingressos.html">Venda de ingressos</a></li>
+      <li><a href="disponivel.html">Sessões disponíveis</a></li>
+    </ul>
+  </nav>
+  
+  <h2>Cadastro de Salas</h2>
+
+  <label>Nome da sala:</label><br>
+  <input type="text" id="sala"><br>
+
+  <label>Capacidade:</label><br>
+  <input type="number" id="capacidade"><br>
+
+  <label>Tipo:</label><br>
+  <select id="Tipo">
+    <option value="">Selecione</option>
+    <option value="2D">2D</option>
+    <option value="3D">3D</option>
+    <option value="IMAX">IMAX</option>
+  </select><br><br>
+
+  <button id="salvar_sala">Salvar Sala</button>
+
+  <h3>Salas Cadastradas</h3>
+  <div id="lista-salas"></div>
+
+  <script src="js/script.js"></script>
+  <script src="js/salas.js"></script>
+</body>
+</html>

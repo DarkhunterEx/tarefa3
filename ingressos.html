@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Venda de Ingressos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <img src="1212.jpg" id="puc" width="300">
+    <nav class="menu-fixo">
+        <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="filmes.html">Cadastro de filmes</a></li>
+        <li><a href="salas.html">Cadastro de salas</a></li>
+        <li><a href="sessoes.html">Cadastro de sessões</a></li>
+        <li><a href="ingressos.html">Venda de ingressos</a></li>
+        <li><a href="disponivel.html">Sessões disponíveis</a></li>
+        </ul>
+    </nav>
+  <h2>Venda de Ingressos</h2>
+
+  <label>Selecione a sessão:</label><br>
+  <select id="sessaoSelect"></select><br>
+
+  <label>Nome do cliente:</label><br>
+  <input type="text" id="cliente"><br>
+
+  <label>CPF:</label><br>
+  <input type="text" id="cpf" placeholder="000.000.000-00"><br>
+
+  <label>Assento:</label><br>
+  <input type="text" id="assento" placeholder="Ex: A10"><br>
+
+  <label>Quantidade:</label><br>
+  <input type="number" id="quantidade" min="1"><br>
+
+  <label>Tipo:</label><br>
+  <select id="tipo">
+    <option value="">Selecione</option>
+    <option value="Inteira">Inteira</option>
+    <option value="Meia">Meia</option>
+  </select><br><br>
+
+  <button id="vender">Vender Ingresso</button>
+
+  <h3>Ingressos Vendidos</h3>
+  <div id="lista-ingressos"></div>
+
+  <script src="js/script.js"></script>
+  <script src="js/ingressos.js"></script>
+</body>
+</html>

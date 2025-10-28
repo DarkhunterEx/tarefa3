@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Filmes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <img src="1212.jpg" id="puc" width="300">
+  <nav class="menu-fixo">
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="filmes.html">Cadastro de filmes</a></li>
+      <li><a href="salas.html">Cadastro de salas</a></li>
+      <li><a href="sessoes.html">Cadastro de sessões</a></li>
+      <li><a href="ingressos.html">Venda de ingressos</a></li>
+      <li><a href="disponivel.html">Sessões disponíveis</a></li>
+    </ul>
+  </nav>
+  <h2>Cadastro de Filmes</h2>
+
+  <label>Nome do filme:</label><br>
+  <input type="text" id="filme"><br>
+
+  <label>Descrição:</label><br>
+  <textarea id="texto" rows="5" cols="70"></textarea><br>
+
+  <label>Gênero:</label><br>
+  <select id="Genero">
+    <option value="">Selecione</option>
+    <option value="Ação">Ação</option>
+    <option value="Comédia">Comédia</option>
+    <option value="Drama">Drama</option>
+    <option value="Terror">Terror</option>
+    <option value="Ficção">Ficção</option>
+  </select><br>
+
+  <label>Classificação indicativa:</label><br>
+  <select id="Classifica">
+    <option value="">Selecione</option>
+    <option value="Livre">Livre</option>
+    <option value="10">10 anos</option>
+    <option value="12">12 anos</option>
+    <option value="14">14 anos</option>
+    <option value="16">16 anos</option>
+    <option value="18">18 anos</option>
+  </select><br>
+
+  <label>Duração (minutos):</label><br>
+  <input type="number" id="Duracao"><br>
+
+  <label>Data de estreia:</label><br>
+  <input type="date" id="data"><br><br>
+
+  <button id="adicionar_filme">Adicionar Filme</button>
+
+  <h3>Filmes Salvos</h3>
+  <div id="lista-filmes"></div>
+
+  <script src="js/script.js"></script>
+  <script src="js/filmes.js"></script>
+</body>
+</html>
