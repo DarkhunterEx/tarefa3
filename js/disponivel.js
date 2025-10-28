@@ -1,37 +1,58 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const lista = document.getElementById('lista-disponiveis');
+console.log("[disponivel.js] carregado");
 
-  function capacidadeRestante(sessaoId) {
-    const sess = ls('sessoes').find(s => s.id === sessaoId);
-    if (!sess) return 0;
-    const sala = ls('salas').find(sa => sa.id === sess.salaId);
-    const cap = sala ? Number(sala.capacidade) : 0;
-    const vendidos = ls('ingressos').filter(i => i.sessaoId === sessaoId).length;
-    return Math.max(0, cap - vendidos);
+document.addEventListener("DOMContentLoaded", () => {
+  const lista = document.getElementById("lista-disponiveis");
+
+  const sessoes = JSON.parse(localStorage.getItem("sessoes")) || [];
+  const filmes = JSON.parse(localStorage.getItem("filmes")) || [];
+  const salas = JSON.parse(localStorage.getItem("salas")) || [];
+
+  if (sessoes.length === 0) {
+    lista.innerHTML = "<p>Nenhuma sessão disponível no momento.</p>";
+    return;
   }
 
-  function exibir() {
-    lista.innerHTML = '';
-    const sessoes = ls('sessoes');
-    if (!sessoes.length) {
-      lista.innerHTML = '<p class="small">Nenhuma sessão cadastrada.</p>';
-      return;
-    }
-    sessoes.forEach(sess => {
-      const filme = ls('filmes').find(f => f.id === sess.filmeId) || { titulo: '—' };
-      const sala = ls('salas').find(s => s.id === sess.salaId) || { nome: '—' };
-      const div = document.createElement('div');
-      div.className = 'sessao-card';
-      div.innerHTML = `
-        <strong>${filme.titulo}</strong>
-        <div class="small">${sala.nome} • ${sess.formato} • ${sess.idioma}</div>
-        <div class="small">Data/Hora: ${formatDateTimeLocal(sess.dataHora)} • Preço: R$ ${sess.preco}</div>
-        <div class="small">Assentos restantes: ${capacidadeRestante(sess.id)}</div>
-      `;
-      lista.appendChild(div);
+  const agora = new Date();
+  const sessoesFuturas = sessoes.filter((s) => new Date(s.dataHora) >= agora);
+  sessoesFuturas.sort((a, b) => new Date(a.dataHora) - new Date(b.dataHora));
+
+  if (sessoesFuturas.length === 0) {
+    lista.innerHTML = "<p>Não há sessões futuras cadastradas.</p>";
+    return;
+  }
+
+  sessoesFuturas.forEach((s) => {
+    const filme = filmes.find((f) => String(f.id) === String(s.filmeId));
+    const sala = salas.find((a) => String(a.id) === String(s.salaId));
+
+    const titulo = filme ? filme.titulo : "Filme não encontrado";
+    const nomeSala = sala ? sala.nome : "Sala não encontrada";
+    const tipoSala = sala ? sala.tipo : "Tipo indefinido";
+    const preco = s.preco ? `R$ ${parseFloat(s.preco).toFixed(2)}` : "Preço não informado";
+
+    const dataFormatada = new Date(s.dataHora).toLocaleString("pt-BR", {
+      dateStyle: "short",
+      timeStyle: "short"
     });
-  }
 
-  exibir();
-  window.addEventListener('storage', exibir);
+    const card = document.createElement("div");
+    card.classList.add("sessao-card");
+    card.innerHTML = `
+      <strong>${titulo}</strong><br>
+      Sala: ${nomeSala} (${tipoSala})<br>
+      Data/Hora: ${dataFormatada}<br>
+      Preço: ${preco}<br><br>
+      <button class="comprar-btn" data-id="${s.id}">Comprar ingresso</button>
+      <hr>
+    `;
+    lista.appendChild(card);
+  });
+
+  lista.addEventListener("click", (e) => {
+    if (e.target.classList.contains("comprar-btn")) {
+      const sessaoId = e.target.getAttribute("data-id");
+      localStorage.setItem("sessaoSelecionada", sessaoId);
+      window.location.href = "ingressos.html";
+    }
+  });
 });

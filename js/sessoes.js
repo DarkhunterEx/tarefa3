@@ -40,15 +40,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     sessoes.forEach((s) => {
-      const filme = filmes.find((f) => f.id == s.filmeId);
-      const sala = salas.find((a) => a.id == s.salaId);
+      const filme = filmes.find((f) => String(f.id) === String(s.filmeId));
+      const sala = salas.find((a) => String(a.id) === String(s.salaId));
 
       const div = document.createElement("div");
       div.classList.add("sessao-card");
       div.innerHTML = `
         <strong>${filme ? filme.titulo : "Filme removido"}</strong><br>
         Sala: ${sala ? sala.nome : "Sala removida"}<br>
-        Data/Hora: ${s.dataHora}<br>
+        Data/Hora: ${new Date(s.dataHora).toLocaleString("pt-BR")}<br>
         Preço: R$ ${parseFloat(s.preco).toFixed(2)}
         <hr>
       `;
@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const sessoes = JSON.parse(localStorage.getItem("sessoes")) || [];
     sessoes.push({
-      id: Date.now(),
+      id: "sessao-" + Date.now(),
       filmeId,
       salaId,
       dataHora,
